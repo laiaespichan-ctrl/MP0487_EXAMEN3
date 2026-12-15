@@ -25,7 +25,7 @@ class EventController
     public function inscribir(): void
     {
         $id_usuario = $_SESSION['id_usuario'] ?? null;
-        $id_evento  = (int)($_POST['id_evento'] ?? 0);
+        $id_evento = (int) ($_POST['id_evento'] ?? 0);
 
         if (!$id_usuario) {
             $this->redirectWithError("../view/login.php", "Debes iniciar sesión para inscribirte en un evento.");
@@ -119,7 +119,9 @@ class EventController
         }
     }
 
-    public function cancelarInscripcion(): void {}
+    public function cancelarInscripcion(): void
+    {
+    }
 
     public function getCategorias(): array
     {
@@ -133,24 +135,24 @@ class EventController
 
     public function crearEvento(): void
     {
-        $titulo       = trim($_POST["titulo"] ?? "");
-        $descripcion  = trim($_POST["descripcion"] ?? "");
-        $fecha        = $_POST["fecha"] ?? "";
-        $hora         = $_POST["hora"] ?? "";
-        $ciudad       = trim($_POST["ubicacion"] ?? "");
-        $direccion    = trim($_POST["direccion"] ?? "");
-        $precio       = $_POST["precio"] ?? 0;
-        $capacidad    = $_POST["participantes"] ?? 0;
-        $tipo_evento  = $_POST["tipo-evento"] ?? "";
-        $incluye      = trim($_POST["incluye"] ?? "");
-        $que_traer    = trim($_POST["que-traer"] ?? "");
-        $notas        = trim($_POST["notas"] ?? "");
+        $titulo = trim($_POST["titulo"] ?? "");
+        $descripcion = trim($_POST["descripcion"] ?? "");
+        $fecha = $_POST["fecha"] ?? "";
+        $hora = $_POST["hora"] ?? "";
+        $ciudad = trim($_POST["ubicacion"] ?? "");
+        $direccion = trim($_POST["direccion"] ?? "");
+        $precio = $_POST["precio"] ?? 0;
+        $capacidad = $_POST["participantes"] ?? 0;
+        $tipo_evento = $_POST["tipo-evento"] ?? "";
+        $incluye = trim($_POST["incluye"] ?? "");
+        $que_traer = trim($_POST["que-traer"] ?? "");
+        $notas = trim($_POST["notas"] ?? "");
 
-        $distancia    = trim($_POST["distancia"] ?? "");
-        $distancia    = $distancia !== "" ? (float)$distancia : null;
+        $distancia = trim($_POST["distancia"] ?? "");
+        $distancia = $distancia !== "" ? (float) $distancia : null;
 
-        $nivel        = trim($_POST["nivel"] ?? "");
-        $nivel        = $nivel !== "" ? $nivel : null;
+        $nivel = trim($_POST["nivel"] ?? "");
+        $nivel = $nivel !== "" ? $nivel : null;
 
         $id_organizador = $_SESSION["id_usuario"] ?? null;
 
@@ -159,7 +161,7 @@ class EventController
             return;
         }
 
-        $id_categoria = (int)($_POST["tipo-evento"] ?? 1);
+        $id_categoria = (int) ($_POST["tipo-evento"] ?? 1);
 
         $imagenPath = 'public/img/eventos-photos/user.png';
         if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
@@ -229,7 +231,7 @@ class EventController
 
     public function eliminarEvento(): void
     {
-        $id_evento = (int)($_POST["id_evento"] ?? 0);
+        $id_evento = (int) ($_POST["id_evento"] ?? 0);
         $id_usuario = $_SESSION["id_usuario"] ?? null;
 
         if (!$id_usuario) {
@@ -241,9 +243,9 @@ class EventController
         if (!$evento) {
             $this->redirectWithError("../index.php", "Evento no encontrado.");
             return;
-            }
+        }
 
-        if ($_SESSION['tipo_usuario'] !== 'organizador' || $_SESSION['tipo_usuario'] !== 'admin') {
+        if ($_SESSION['tipo_usuario'] !== 'organizador' && $_SESSION['tipo_usuario'] !== 'admin') {
             $this->redirectWithError("../index.php", "Error, no tiene autorización.");
             return;
         }
@@ -262,25 +264,25 @@ class EventController
 
     public function modificarEvento(): void
     {
-        $id_evento    = (int)($_POST["id_evento"] ?? 0);
-        $titulo       = trim($_POST["titulo"] ?? "");
-        $descripcion  = trim($_POST["descripcion"] ?? "");
-        $fecha        = $_POST["fecha"] ?? "";
-        $hora         = $_POST["hora"] ?? "";
-        $ciudad       = trim($_POST["ubicacion"] ?? "");
-        $direccion    = trim($_POST["direccion"] ?? "");
-        $precio       = $_POST["precio"] ?? 0;
-        $capacidad    = $_POST["participantes"] ?? 0;
-        $tipo_evento  = $_POST["tipo-evento"] ?? "";
-        $incluye      = trim($_POST["incluye"] ?? "");
-        $que_traer    = trim($_POST["que-traer"] ?? "");
-        $notas        = trim($_POST["notas"] ?? "");
+        $id_evento = (int) ($_POST["id_evento"] ?? 0);
+        $titulo = trim($_POST["titulo"] ?? "");
+        $descripcion = trim($_POST["descripcion"] ?? "");
+        $fecha = $_POST["fecha"] ?? "";
+        $hora = $_POST["hora"] ?? "";
+        $ciudad = trim($_POST["ubicacion"] ?? "");
+        $direccion = trim($_POST["direccion"] ?? "");
+        $precio = $_POST["precio"] ?? 0;
+        $capacidad = $_POST["participantes"] ?? 0;
+        $tipo_evento = $_POST["tipo-evento"] ?? "";
+        $incluye = trim($_POST["incluye"] ?? "");
+        $que_traer = trim($_POST["que-traer"] ?? "");
+        $notas = trim($_POST["notas"] ?? "");
 
-        $distancia    = trim($_POST["distancia"] ?? "");
-        $distancia    = $distancia !== "" ? (float)$distancia : null;
+        $distancia = trim($_POST["distancia"] ?? "");
+        $distancia = $distancia !== "" ? (float) $distancia : null;
 
-        $nivel        = trim($_POST["nivel"] ?? "");
-        $nivel        = $nivel !== "" ? $nivel : null;
+        $nivel = trim($_POST["nivel"] ?? "");
+        $nivel = $nivel !== "" ? $nivel : null;
 
         $id_organizador = $_SESSION["id_usuario"] ?? null;
 
@@ -289,7 +291,7 @@ class EventController
             return;
         }
 
-        $id_categoria = (int)($_POST["tipo-evento"] ?? 1);
+        $id_categoria = (int) ($_POST["tipo-evento"] ?? 1);
 
         $eventoExistente = $this->verEvento($id_evento);
         if (!$eventoExistente) {
@@ -366,9 +368,13 @@ class EventController
         }
     }
 
-    public function adminCrearInscripcion(): void {}
+    public function adminCrearInscripcion(): void
+    {
+    }
 
-    public function adminEliminarInscripcion(): void {}
+    public function adminEliminarInscripcion(): void
+    {
+    }
 
     public function verEvento(int $idEvento): ?array
     {
